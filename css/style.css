@@ -1,0 +1,212 @@
+@charset "UTF-8";
+
+/* --- 全体設定 --- */
+body {
+    font-family: "";
+}
+
+/* --- 褒め言葉のアニメーション設定 --- */
+.compliment {
+    position: fixed;
+    font-size: 20px;
+    opacity: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    white-space: nowrap;
+    
+    /* 文字の中心を維持 */
+    transform: translate(-50%, -50%);
+    left: 50%;
+    top: 50%;
+    
+    z-index: -1000;
+    
+    /* 拡大・透過のアニメーション */
+    transition: font-size 10s, opacity 10s;
+}
+
+.compliment.show {
+    font-size: 150px;
+    opacity: 0;
+}
+
+/* --- メニューコンテナ --- */
+.menu {
+    position: fixed;
+    display: flex;
+    /* 右下に配置 */
+    bottom: 20px;
+    right: 20px;
+    left: auto; /* 左からの設定を無効化 */
+    transform: none; /* 中央寄せを無効化 */
+    width: auto; /* 幅をコンテンツに合わせる */
+    max-width: none;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+}
+
+/* --- メニューアイテム --- */
+.menu-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid #c9d5e3;
+    background-color: #fff;
+    opacity: 0.5;
+    transition: .3s;
+}
+.menu-item:hover {
+    opacity: 1;
+}
+
+.menu-item p {
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #707070;
+    font-weight: bold;
+}
+
+/* --- ドロップアップメニュー --- */
+.menu-dropup {
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: transparent;
+    width: auto;
+    border-radius: 0;
+    overflow: hidden;
+    margin-bottom: 5px;
+    box-shadow: none;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-dropup-item {
+    border: none;
+    margin-bottom: 5px;
+    text-align: center;
+}
+.menu-dropup-item:last-child {
+    border-width: 0;
+}
+
+.menu-dropup-item p {
+    width: 48px;
+    height: 48px;
+    line-height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid #c9d5e3;
+    background: #fff;
+    color: #707070;
+    display: inline-block;
+    white-space: nowrap;
+    font-weight: bold;
+}
+
+.menu-item:hover .menu-item p {
+    color: red;
+    transition: .5s;
+}
+
+.menu-item:hover .menu-dropup {
+    opacity: 1;
+    pointer-events: auto;
+    transition: .5s;
+}
+
+.menu-dropup-item p:hover {
+    background: #d9e3f1;
+}
+
+/* --- フォント設定 --- */
+#font-gothic {
+    font-family: "游ゴシック", "Yu Gothic", "メイリオ", "Meiryo", sans-serif;
+}
+
+#font-mincho {
+    font-family: "游明朝", "Yu Mincho", "ヒラギノ明朝 ProN W3", "Hiragino Mincho ProN", serif;
+}
+
+#font-meiryo {
+    font-family: "メイリオ", "Meiryo", sans-serif;
+}
+
+#font-default {
+    font-family: "";
+}
+
+/* --- 色設定 --- */
+.color-preview {
+    display: flex;
+}
+
+.menu-item p {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid #c9d5e3;
+    color: #707070;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    white-space: nowrap;
+    font-weight: bold;
+    overflow: hidden;
+}
+
+.color-preview span {
+    width: 40%;
+    height: 80%;
+    display: inline-block;
+    border: none;
+}
+
+.color-preview .left-half-bg {
+    border-radius: 48px 0 0 48px;
+}
+.color-preview .right-half-font {
+    border-radius: 0 48px 48px 0;
+}
+
+#color-default .left-half-bg {
+    background-color: #fff;
+}
+#color-default .right-half-font {
+    background-color: #000;
+}
+
+#color-set-1 .left-half-bg {
+    background-color: #e6f4ff;
+}
+#color-set-1 .right-half-font {
+    background-color: #5c98d4;
+}
+
+#color-set-2 .left-half-bg {
+    background-color: #fff8dc;
+}
+#color-set-2 .right-half-font {
+    background-color: #8b4513;
+}
+
+#color-set-3 .left-half-bg {
+    background-color: #fce4ec;
+}
+#color-set-3 .right-half-font {
+    background-color: #e91e63;
+}
